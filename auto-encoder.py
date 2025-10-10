@@ -2,6 +2,8 @@
 # fraud_detection_autoencoder.py
 # =====================================
 
+#imports
+
 import os
 import pandas as pd
 import numpy as np
@@ -21,7 +23,7 @@ from pyod.models.auto_encoder import AutoEncoder
 import kagglehub
 
 # =====================================
-# 1️⃣ Download Dataset
+# Downlaods the kaggle dataset and loads them as dataframe
 # =====================================
 print("Downloading dataset via KaggleHub...")
 path = kagglehub.dataset_download("whenamancodes/fraud-detection")
@@ -37,7 +39,7 @@ print("Dataset loaded with shape:", df.shape)
 print(df.head())
 
 # =====================================
-# 2️⃣ Preprocessing (no leakage) + Splits
+# Preprocessing the kaggle dataset and ensuring there are no leakage or Splits
 # =====================================
 target_col = 'Class' if 'Class' in df.columns else 'isFraud'
 X = df.drop(columns=[target_col])
@@ -74,7 +76,7 @@ contamination = y_trainval.mean()
 print(f"Contamination (trainval fraud fraction): {contamination:.6f}")
 
 # =====================================
-# 3️⃣ Train PyOD AutoEncoder
+# Train the AutoEncoder model using PyOD
 # =====================================
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print("Using device:", device)
@@ -138,14 +140,14 @@ with open("scaler.pkl", "wb") as f:
 print("Model and scaler saved as 'autoencoder_model.pkl' and 'scaler.pkl'.")
 
 # =====================================
-# 6️⃣ Example: Predict on New Data
+#  trying to predict on new data
 # =====================================
 # Take first 5 rows from test set as example
-new_data = X_test.iloc[:5]
-new_data_scaled = scaler.transform(new_data)
-new_scores = clf.decision_function(new_data_scaled)
-new_pred = clf.predict(new_data_scaled)
+# new_data = X_test.iloc[:5]
+# new_data_scaled = scaler.transform(new_data)
+# new_scores = clf.decision_function(new_data_scaled)
+# new_pred = clf.predict(new_data_scaled)
 
-print("\nExample predictions on new data:")
-for i, (score, pred) in enumerate(zip(new_scores, new_pred)):
-    print(f"Transaction {i+1}: fraud_score={score:.4f}, predicted_class={pred}")
+# print("\nExample predictions on new data:")
+# for i, (score, pred) in enumerate(zip(new_scores, new_pred)):
+#     print(f"Transaction {i+1}: fraud_score={score:.4f}, predicted_class={pred}")
