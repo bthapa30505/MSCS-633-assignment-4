@@ -1,5 +1,5 @@
 # =====================================
-# fraud_detection_autoencoder.py
+# auto-encoder.py
 # =====================================
 
 #imports
@@ -140,7 +140,7 @@ with open("scaler.pkl", "wb") as f:
 print("Model and scaler saved as 'autoencoder_model.pkl' and 'scaler.pkl'.")
 
 # =====================================
-#  trying to predict on new data
+#  trying to predict on new data 
 # =====================================
 # Take first 5 rows from test set as example
 # new_data = X_test.iloc[:5]
